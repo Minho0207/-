@@ -1,0 +1,28 @@
+import heapq
+
+def dijkstra(start, graph):
+    INF = int(1e9)
+    dist = [INF] * len(graph)
+    dist[start] = 0
+    pq = [(0, start)]  # (거리, 노드)
+    
+    while pq:
+        d, now = heapq.heappop(pq)
+        if d > dist[now]:
+            continue
+        for next, cost in graph[now]:
+            new_dist = d + cost
+            if new_dist < dist[next]:
+                dist[next] = new_dist
+                heapq.heappush(pq, (new_dist, next))
+    return dist
+
+# 예시 그래프 (인접 리스트)
+graph = [
+    [(1, 2), (2, 5)],  # 0번 노드
+    [(2, 1), (3, 3)],  # 1번 노드
+    [(3, 2)],          # 2번 노드
+    []                 # 3번 노드
+]
+
+print(dijkstra(0, graph))
